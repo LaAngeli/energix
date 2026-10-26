@@ -9,3 +9,6 @@
 /.github export-ignore
 CHANGELOG.md export-ignore
 .styleci.yml export-ignore
+
+# Indexul memoriei doar primește linii; ramurile paralele nu au voie să intre în conflict pe el.
+.claude/memory/MEMORY.md merge=union

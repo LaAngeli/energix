@@ -176,6 +176,21 @@ proiect; nu deduce contextul din cod.
 - @.claude/context/SECURITY-NOTES.md — probleme moștenite din site-ul vechi
 - @.claude/context/SEO.md — strategia SEO/AEO/GEO, harta de cuvinte-cheie, RO+RU
 
+## Continuitate — Git e sursa de adevăr
+
+- Contextul proiectului stă în repo, nu doar pe acest PC: `.claude/context/` mai sus, iar
+  `docs/CONTINUITATE.md` are pașii pentru reluarea pe un PC nou și lista a ce rămâne local, cu motivul
+  (regula userului din 2026-10-26).
+- ⚠️ **Repo-ul `LaAngeli/energix` e PUBLIC.** Cât rămâne public, în el nu intră: detalii de
+  infrastructură (IP-uri, useri, căi pe server), puncte slabe, memoria proiectului, date confidențiale
+  ale clientului. Memoria proiectului rămâne în memoria automată, versionată în repo-ul privat
+  `claude-config`. Când repo-ul devine privat, se mută în `.claude/memory/`, ca la celelalte proiecte.
+- O sarcină care schimbă stadiul proiectului actualizează stadiul în același commit
+  (`docs/CONTINUITATE.md` §4).
+- `.git/hooks/pre-push` nu se clonează: copia lui versionată e în `.claude/git-hooks/`; pe un PC nou rulezi
+  `bash .claude/git-hooks/install.sh`. Până când userul scrie acolo `.git/release-session`, nimic nu impune
+  regula sesiunii de release.
+
 ## Push și deploy — doar sesiunea de release
 
 Regula userului (2026-10-20), valabilă pentru ORICE sesiune care lucrează pe acest
@@ -224,10 +239,8 @@ deschise în alt folder care ating repo-ul printr-o cale, prin numele lui sau pr
 - Regula e impusă tehnic: hook-ul git `pre-push` din repo și garda generică `~/.claude/hooks/release-guard.cjs`
   din `~/.claude/settings.json`. Nu le ocoli și nu edita fișierul de ID — doar userul mută rolul, spunându-i
   direct noii sesiuni.
-- ⚠️ Aliasul SSH `energix-host` (și cheia `energix_host`) deservește și advista.marketing, glossar.travel și
-  staging-ul GMG, iar numele lui conține „energix". De aceea linia energix din `settings.json` are
-  `--except "energix-host,energix_host"`: fără ea, garda ar fi blocat deploy-urile acelor proiecte. O comandă
-  care numește `domains/energix.md` e tot prinsă.
+- Configurația gărzii pentru acest proiect (inclusiv excepțiile ei) e descrisă în `~/.claude/CLAUDE.md`,
+  „Reguli de release pe proiect”: repo-ul e public, deci detaliile contului de hosting nu stau aici.
 - Detalii: secțiunea „Push și deploy" din `CLAUDE.md`-ul proiectului.
 
 ## Flux de lucru: commit după fiecare task, deploy doar la comandă

@@ -25,3 +25,18 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# --- Claude Code: se versionează tot din .claude/ (skills, context, settings.json), mai puțin starea
+# --- locală a uneltei. Standardul userului din 2026-10-26 (Git = sursa de adevăr).
+/.claude/settings.local.json
+/CLAUDE.local.md
+/.claude/worktrees/
+/.claude/agent-memory-local/
+/.claude/scheduled_tasks.lock
+/.claude/scheduled_tasks.json
+/.claude/routines/.state/
+/.claude/checkpoints/
+/.claude/mailbox/
+/.claude/agent-registry.json
+/.claude/first-run
+/.claude/assistant-daemon-state.json

@@ -1,0 +1,28 @@
+#!/bin/sh
+# Energix release-session guard (owner rule 2026-10-20): only the release
+# session may push. Claude Code exports CLAUDE_CODE_SESSION_ID (and, in the desktop
+# app, CLAUDE_CODE_HOST_SESSION_ID) to every command it runs, so a push from any
+# other Claude session is refused here. A push made by a person (no Claude session
+# variables set) is never blocked. --git-common-dir resolves to the main repo's .git
+# from a worktree too (--git-dir would point at .git/worktrees/<name>).
+cat > /dev/null
+ids="$(git rev-parse --git-common-dir)/release-session"
+[ -f "$ids" ] || exit 0
+[ -n "$CLAUDE_CODE_SESSION_ID$CLAUDE_CODE_HOST_SESSION_ID" ] || exit 0
+while IFS= read -r line || [ -n "$line" ]; do
+  id=$(printf '%s' "$line" | sed 's/#.*//' | tr -d '[:space:]')
+  [ -n "$id" ] || continue
+  [ "$id" = "$CLAUDE_CODE_SESSION_ID" ] && exit 0
+  [ "$id" = "$CLAUDE_CODE_HOST_SESSION_ID" ] && exit 0
+done < "$ids"
+cat >&2 <<'MSG'
+
+  PUSH BLOCKED: only the Energix release session
+  ("Energix - Operational | Deploy") may push (owner rule 2026-10-20).
+  In this session: commit only, then tell the owner the branch and
+  commit are ready for the release session to integrate and push.
+  Do not edit .git/release-session or this hook, and do not look for
+  another way to push: only the owner reassigns the role.
+
+MSG
+exit 1
