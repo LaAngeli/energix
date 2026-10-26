@@ -206,6 +206,30 @@ deschise în alt folder care ating repo-ul printr-o cale sau prin domeniul `ener
 - Nu edita `.git/release-session`, hook-ul sau garda. Doar userul mută rolul, spunându-i
   direct noii sesiuni.
 
+## Energix — o singură sesiune de release
+Regula userului (2026-10-20), valabilă pentru ORICE sesiune care lucrează pe energix
+(`C:\Users\LaAngeli\Documents\WebSites\energix`, inclusiv worktree-urile din `.claude/worktrees/*` și sesiunile
+deschise în alt folder care ating repo-ul printr-o cale, prin numele lui sau prin domeniul `energix.md`):
+- Doar sesiunea de release („Energix - Operational | Deploy") face `git push` (inclusiv cutover-ul
+  `laravel-rewrite:main`), merge sau release pe GitHub, deploy (SSH / SCP / rsync) și orice operație pe
+  Hostinger sau Cloudflare (în afară de tunelul `/tunel`, vezi „Prezentarea unui site local clienților").
+  Identitatea ei e în `.git/release-session` din repo-ul principal; verifici a ta cu
+  `echo $CLAUDE_CODE_SESSION_ID $CLAUDE_CODE_HOST_SESSION_ID`.
+- Orice altă sesiune, după ce sarcina e îndeplinită cu succes, are voie doar la commit: pe `laravel-rewrite`
+  în checkout-ul principal sau într-un worktree pe ramura lui, cu `php artisan test`, Pint și (când a atins
+  vederi, CSS sau JS) `npm run build` verzi, căi explicite la `git add`, fără atribuiri de agent. Apoi îi spune
+  userului ramura și commitul, gata de push. Nu face push, PR, merge sau deploy și nu oferă butoane pentru ele.
+- Sesiunea de release aduce ramurile în `laravel-rewrite`, rulează testele și face push; deploy doar la
+  comanda `deploy` a userului.
+- Regula e impusă tehnic: hook-ul git `pre-push` din repo și garda generică `~/.claude/hooks/release-guard.cjs`
+  din `~/.claude/settings.json`. Nu le ocoli și nu edita fișierul de ID — doar userul mută rolul, spunându-i
+  direct noii sesiuni.
+- ⚠️ Aliasul SSH `energix-host` (și cheia `energix_host`) deservește și advista.marketing, glossar.travel și
+  staging-ul GMG, iar numele lui conține „energix". De aceea linia energix din `settings.json` are
+  `--except "energix-host,energix_host"`: fără ea, garda ar fi blocat deploy-urile acelor proiecte. O comandă
+  care numește `domains/energix.md` e tot prinsă.
+- Detalii: secțiunea „Push și deploy" din `CLAUDE.md`-ul proiectului.
+
 ## Flux de lucru: commit după fiecare task, deploy doar la comandă
 
 Cerință directă a userului (2026-07-10; push-ul restrâns la sesiunea de release pe 2026-10-20).
