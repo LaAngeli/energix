@@ -108,8 +108,10 @@ este privată.
   - De făcut, blocat pe date de la client: fotografii reale ale lucrărilor (galeria are acum imagini stock),
     confirmarea cifrelor ascunse, adresa/coordonatele/prețul pentru JSON-LD, recenzii, handle vanity pe
     Facebook, Google Business Profile, conectarea Ahrefs / Search Console.
-  - Producție (publicarea pe domeniul real): `<de completat de sesiunea de release: starea actuală>`.
-  - Ultima rulare a suitei de teste: 2026-10-26, pe codul din `5fe509b`: 233 de teste Pest, toate verzi.
+  - Producție: `energix.md` e live pe aplicația Laravel. Ultimul deploy: 2026-12-13, codul din `9b7ff3f`
+    (Laravel 13.46, dependențele fără avertismente de securitate), verificat cu `curl` pe pagini,
+    redirecturi și canonical. Copia de dinainte e păstrată pe server, pentru revenire.
+  - Ultima rulare a suitei de teste: 2026-12-13, pe codul din `9b7ff3f`: 233 de teste Pest 5, toate verzi.
 - Probleme cunoscute și capcane: `CLAUDE.md` („Reguli scurte, non-negociabile”), `.claude/context/PROJECT.md`
   („Capcană de mediu”, „Cum funcționează localizarea”), `.claude/context/DESIGN.md` („Capcane plătite deja”);
   memoriile `project-energix-php-version-trap.md` și `project-energix-bilingual-seo.md`.
