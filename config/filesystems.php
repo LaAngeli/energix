@@ -33,7 +33,8 @@ return [
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),
-            'serve' => true,
+            // Site-ul nu tine fisiere pe disc: ruta /storage/{path} nu are ce servi.
+            'serve' => false,
             'throw' => false,
             'report' => false,
         ],

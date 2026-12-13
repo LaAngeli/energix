@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use Illuminate\Support\Facades\Route;
+
 beforeEach(fn () => $this->withoutVite());
 
 /**
@@ -84,4 +86,19 @@ it('nu foloseste meta de homepage pe pagina 404', function (): void {
 
     expect($html)->toContain('Pagina nu a fost găsită | Energix')
         ->and($html)->not->toContain('Instalații electrice Chișinău — montaj complet');
+});
+
+// Productie, 2026-08-27 si 2026-12-13: /storage/<fisier inexistent> nimerea ruta `storage.local`, iar
+// comutatorul de limba incerca sa o reconstruiasca fara `path`. Pagina 404 crapa si iesea cea generica.
+it('randeaza pagina 404 a site-ului pe /storage/', function (): void {
+    $this->get('/storage/nu-exista.png')->assertNotFound()->assertSee('Pagina nu a fost găsită | Energix');
+});
+
+it('randeaza pagina 404 a site-ului cand o ruta fara pereche in rusa da 404', function (): void {
+    Route::get('/doar-test/{slug}', fn () => abort(404))->name('doar-test');
+
+    $this->get('/doar-test/ceva')
+        ->assertNotFound()
+        ->assertSee('Pagina nu a fost găsită | Energix')
+        ->assertSee('href="'.route('ru.home').'"', escape: false);
 });
