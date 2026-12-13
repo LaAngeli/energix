@@ -196,100 +196,36 @@ proiect; nu deduce contextul din cod.
 
 ## Push și deploy — doar sesiunea de release
 
-Regula userului (2026-10-20), valabilă pentru ORICE sesiune care lucrează pe acest
-proiect: checkout-ul principal, worktree-urile din `.claude/worktrees/*` și sesiunile
-deschise în alt folder care ating repo-ul printr-o cale sau prin domeniul `energix.md`.
+Regula userului (2026-10-20), pentru ORICE sesiune care atinge proiectul: checkout-ul principal,
+worktree-urile din `.claude/worktrees/*` și sesiunile din alt folder care numesc repo-ul sau `energix.md`.
 
-- **Doar sesiunea de release „Energix - Operational | Deploy"** face `git push`
-  (inclusiv cutover-ul de mai jos), merge sau release pe GitHub, deploy (SSH / SCP /
-  rsync către server, inclusiv simpla citire prin SSH) și orice operație pe Hostinger sau
-  Cloudflare. ID-urile ei sunt în `.git/release-session`; pe ale tale le vezi cu
-  `echo $CLAUDE_CODE_SESSION_ID $CLAUDE_CODE_HOST_SESSION_ID`.
-- **Orice altă sesiune, după ce sarcina e îndeplinită cu succes, are voie doar la commit:**
-  1. pe `laravel-rewrite` în checkout-ul principal sau într-un worktree, pe ramura lui;
-  2. înainte de commit trec: `php artisan test --compact`,
-     `vendor/bin/pint --dirty --format agent`, plus `npm run build` dacă a atins vederi,
-     CSS sau JS (toate prin unealta PowerShell);
-  3. căi explicite la `git add` (vezi mai jos), fără atribuiri de agent în mesaj;
-  4. îi spune userului ramura, commitul și ce a verificat: „gata de push din sesiunea
-     de release".
-- Celelalte sesiuni **nu** fac push, nu deschid PR (un PR cere push), nu fac merge, nu fac
-  deploy și nu oferă userului butoane pentru ele.
-- Sesiunea de release aduce ramurile din worktree-uri în `laravel-rewrite`, rulează din nou
-  testele și build-ul, apoi face push. Deploy face doar la comanda `deploy`.
-- Regula e impusă tehnic în două straturi: hook-ul git `.git/hooks/pre-push` și garda
-  PreToolUse `~/.claude/hooks/release-guard.cjs` din `~/.claude/settings.json`. Dacă un
-  push sau un deploy e blocat, nu căuta altă cale (alt shell, `--no-verify`, API-ul GitHub,
-  alt remote): raportează și oprește-te.
-- Nu edita `.git/release-session`, hook-ul sau garda. Doar userul mută rolul, spunându-i
-  direct noii sesiuni.
+- **Doar sesiunea de release „Energix - Operational | Deploy"** face `git push` (inclusiv cutover-ul de
+  mai jos), merge sau release pe GitHub, deploy și citirea prin SSH, orice operație pe Hostinger sau
+  Cloudflare (în afară de tunelul `/tunel`). ID-urile ei sunt în `.git/release-session`; pe ale tale le
+  vezi cu `echo $CLAUDE_CODE_SESSION_ID $CLAUDE_CODE_HOST_SESSION_ID`.
+- **Orice altă sesiune, după o sarcină reușită, face doar commit**, pe `laravel-rewrite` sau pe ramura
+  worktree-ului ei, cu verificarea de mai jos verde. Apoi îi spune userului ramura, commitul și ce a
+  verificat. Nu face push, PR, merge sau deploy și nu oferă butoane pentru ele.
+- Sesiunea de release aduce ramurile în `laravel-rewrite`, reverifică și face push; deploy doar la
+  comanda `deploy` a userului, pas cu pas după `.claude/context/DEPLOY-HOSTINGER.md`. Fără `deploy` nu
+  scrie nimic pe server.
+- Impusă tehnic: hook-ul `.git/hooks/pre-push` și garda `~/.claude/hooks/release-guard.cjs` (configurația
+  ei, cu excepțiile, e în `~/.claude/CLAUDE.md`: repo-ul e public). Un push sau deploy blocat nu se
+  ocolește (alt shell, `--no-verify`, API, alt remote): raportezi și te oprești. Nu edita fișierul de ID,
+  hook-ul sau garda; doar userul mută rolul.
+- `git push --force origin laravel-rewrite:main` e cutover-ul pe GitHub, nu un push: doar la cererea
+  explicită a userului.
 
-## Energix — o singură sesiune de release
-Regula userului (2026-10-20), valabilă pentru ORICE sesiune care lucrează pe energix
-(`C:\Users\LaAngeli\Documents\WebSites\energix`, inclusiv worktree-urile din `.claude/worktrees/*` și sesiunile
-deschise în alt folder care ating repo-ul printr-o cale, prin numele lui sau prin domeniul `energix.md`):
-- Doar sesiunea de release („Energix - Operational | Deploy") face `git push` (inclusiv cutover-ul
-  `laravel-rewrite:main`), merge sau release pe GitHub, deploy (SSH / SCP / rsync) și orice operație pe
-  Hostinger sau Cloudflare (în afară de tunelul `/tunel`, vezi „Prezentarea unui site local clienților").
-  Identitatea ei e în `.git/release-session` din repo-ul principal; verifici a ta cu
-  `echo $CLAUDE_CODE_SESSION_ID $CLAUDE_CODE_HOST_SESSION_ID`.
-- Orice altă sesiune, după ce sarcina e îndeplinită cu succes, are voie doar la commit: pe `laravel-rewrite`
-  în checkout-ul principal sau într-un worktree pe ramura lui, cu `php artisan test`, Pint și (când a atins
-  vederi, CSS sau JS) `npm run build` verzi, căi explicite la `git add`, fără atribuiri de agent. Apoi îi spune
-  userului ramura și commitul, gata de push. Nu face push, PR, merge sau deploy și nu oferă butoane pentru ele.
-- Sesiunea de release aduce ramurile în `laravel-rewrite`, rulează testele și face push; deploy doar la
-  comanda `deploy` a userului.
-- Regula e impusă tehnic: hook-ul git `pre-push` din repo și garda generică `~/.claude/hooks/release-guard.cjs`
-  din `~/.claude/settings.json`. Nu le ocoli și nu edita fișierul de ID — doar userul mută rolul, spunându-i
-  direct noii sesiuni.
-- Configurația gărzii pentru acest proiect (inclusiv excepțiile ei) e descrisă în `~/.claude/CLAUDE.md`,
-  „Reguli de release pe proiect”: repo-ul e public, deci detaliile contului de hosting nu stau aici.
-- Detalii: secțiunea „Push și deploy" din `CLAUDE.md`-ul proiectului.
+## Commit după fiecare sarcină
 
-## Flux de lucru: commit după fiecare task, deploy doar la comandă
+Cerința userului (2026-07-10). Commit fără să mai întrebi, doar când sarcina e terminată și **dovedit**
+verde (teste, pagina randată); o sarcină parțială nu se comite, spui ce nu merge.
 
-Cerință directă a userului (2026-07-10; push-ul restrâns la sesiunea de release pe 2026-10-20).
-
-### După fiecare task terminat și **verificat** că funcționează
-
-Commit, fără să mai întrebi. Sesiunea de release face și push; celelalte se opresc la commit:
-
-```bash
-git add <cale1> <cale2> …   # DOAR fișierele atinse de task; NICIODATĂ `git add -A`
-git commit -m "<mesaj descriptiv, in romana>"
-git push                    # DOAR sesiunea de release; merge pe origin/laravel-rewrite
-```
-
-🔴 **Căi explicite, nu `git add -A`.** Cerință directă a userului (2026-07-10). Se pot
-rula două sesiuni în paralel pe același repo; un `git add -A` din oricare le-ar înghiți
-munca work-in-progress a celeilalte și ar băga într-un commit fișiere fără legătură cu
-task-ul. Adaugă doar căile pe care le-ai atins tu. Verifică `git status` înainte de
-commit: dacă apar modificări pe care nu le-ai făcut, **nu le include** — sunt ale altei
-sesiuni.
-
-„Verificat" înseamnă **dovadă**, nu impresie: testele trec, pagina se randează, comanda
-returnează ce trebuie. Dacă un task a eșuat parțial sau e work-in-progress, **nu comite** —
-spune ce nu merge. Un commit după fiecare task e util doar dacă fiecare commit e verde.
-
-Înainte de commit, dacă ai atins fișiere PHP: `vendor/bin/pint --dirty --format agent`
-(prin unealta PowerShell).
-
-Nu comite niciodată secrete. `.env` e în `.gitignore` — verifică cu `git check-ignore .env`
-dacă ai vreun dubiu, nu presupune.
-
-### Deploy pe host: **doar** la comanda explicită `deploy`
-
-Doar sesiunea de release, și nici ea fără cuvântul `deploy` din partea userului: până
-atunci **nu** scrie nimic pe server — fără `rsync`, fără `scp`, fără `ssh ... 'mv/ln/rm'`,
-fără `artisan` remote. Citirea prin SSH (inspecție, `ls`) îi e permisă oricând.
-`curl -I` pe site e permis oricărei sesiuni.
-
-La `deploy` se urmează pas cu pas `.claude/context/DEPLOY-HOSTINGER.md`.
-
-### `git push --force origin laravel-rewrite:main`
-
-Ăsta e cutover-ul pe GitHub. Nu e „push". **Nu-l face niciodată din proprie inițiativă**,
-nici după un task reușit. Doar sesiunea de release, doar la cerere explicită.
+- 🔴 **Căi explicite, niciodată `git add -A`**: pot lucra două sesiuni în paralel, iar modificările pe
+  care nu le-ai făcut tu (vezi `git status`) sunt ale alteia și rămân neatinse.
+- Înainte: `php artisan test --compact`, `vendor/bin/pint --dirty --format agent` dacă ai atins PHP,
+  `npm run build` dacă ai atins vederi, CSS sau JS (toate prin unealta PowerShell).
+- Fără secrete: `.env` e ignorat; la dubiu, `git check-ignore .env`. Fără atribuiri de agent.
 
 ## Reguli scurte, non-negociabile
 
