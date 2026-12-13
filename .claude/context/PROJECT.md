@@ -20,12 +20,12 @@ de conținut și referință**. Nu se copiază codul lui.
 | Componentă | Versiune |
 |---|---|
 | PHP | 8.4.23 (Herd) |
-| Laravel | 13.19.0 |
-| Tailwind CSS | 4.3.2 |
-| Vite | 8.x |
-| Pest | 4.7.5 |
-| Pint | 1.29.3 |
-| Laravel Boost | 2.4.12 |
+| Laravel | 13.46.0 |
+| Tailwind CSS | 4.3.5 |
+| Vite | 8.4.2 |
+| Pest | 5.4.0 (PHPUnit 13) |
+| Pint | 1.32.3 |
+| Laravel Boost | 2.11.1 |
 
 Frontend: **Blade + Tailwind v4 + Vite**. Fără Livewire, fără Inertia, fără React/Vue —
 nimic nu justifică costul lor pe un site de prezentare.
@@ -127,7 +127,7 @@ server** (unde nu există Node). Asset-urile compilate se urcă separat, prin `r
 
 - Convențiile din `CLAUDE.md` (Laravel Boost) sunt obligatorii — inclusiv `search-docs`
   înainte de modificări de cod și `vendor/bin/pint --dirty` după modificări PHP.
-- Skill-uri active pentru acest proiect: `laravel-best-practices`, `pest-testing`,
+- Skill-uri active pentru acest proiect: `laravel-best-practices`, `testing-best-practices`,
   `tailwindcss-development`, `frontend-design`, `seo-audit`.
 - Nu se adaugă dependențe fără aprobare.
 - Nu se creează foldere de bază noi fără aprobare.
